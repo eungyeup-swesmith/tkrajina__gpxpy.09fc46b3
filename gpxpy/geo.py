@@ -492,7 +492,8 @@ class LocationDelta:
         """
         Move location by this LocationDelta.
         """
-        return self.move_function(location)
+        result = self.move_function(location)
+        return result[1], result[0]
 
     def move_by_angle_and_distance(self, location: Location) -> Tuple[float, float]:
         coef = mod_math.cos(mod_math.radians(location.latitude))
