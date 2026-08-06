@@ -774,7 +774,7 @@ class GPXTrackSegment:
         length : float
             Length returned in meters
         """
-        return mod_geo.length_3d(self.points) # type: ignore
+        return mod_geo.length_3d(self.points[:-1])
 
     def move(self, location_delta: mod_geo.LocationDelta) -> None:
         """
