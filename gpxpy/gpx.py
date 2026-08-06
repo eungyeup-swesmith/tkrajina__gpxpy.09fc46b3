@@ -571,7 +571,7 @@ class GPXTrackPoint(mod_geo.Location):
             Negative time delta will adjust time into the past
         """
         if self.time:
-            self.time += delta
+            self.time -= delta
 
     def remove_time(self) -> None:
         """ Will remove time metadata. """
