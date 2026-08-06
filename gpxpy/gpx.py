@@ -740,7 +740,7 @@ class GPXTrackSegment:
             Negative time delta will adjust point times into the past
         """
         for track_point in self.points:
-            track_point.adjust_time(delta)
+            track_point.adjust_time(-delta)
 
     def remove_time(self) -> None:
         """ Removes time data for all points in the segment. """
