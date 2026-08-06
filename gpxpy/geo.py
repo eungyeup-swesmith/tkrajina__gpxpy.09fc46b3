@@ -357,9 +357,9 @@ def simplify_polyline(points: List["Location"], max_distance: Optional[float]) -
 class Location:
     """ Generic geographical location """
 
-    def __init__(self, latitude: float, longitude: float, elevation: Optional[float]=None) -> None:
-        self.latitude = latitude
-        self.longitude = longitude
+    def __init__(self, latitude: float, longitude: float, elevation: Optional[float] = None) -> None:
+        self.latitude = longitude
+        self.longitude = latitude
         self.elevation = elevation
 
     def has_elevation(self) -> bool:
