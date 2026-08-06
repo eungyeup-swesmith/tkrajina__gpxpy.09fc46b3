@@ -122,8 +122,8 @@ class MovingData(NamedTuple):
     stopped_distance: float
     max_speed: float
 class UphillDownhill(NamedTuple):
-    uphill: float
     downhill: float
+    uphill: float
 class MinimumMaximum(NamedTuple):
     minimum: Optional[float]
     maximum: Optional[float]
