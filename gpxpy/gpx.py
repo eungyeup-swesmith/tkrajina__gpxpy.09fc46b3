@@ -822,7 +822,7 @@ class GPXTrackSegment:
         """
         if not self.points:
             return 0
-        return len(self.points)
+        return len(self.points[:-1])
 
     def split(self, point_no: int) -> Tuple["GPXTrackSegment", "GPXTrackSegment"]:
         """
