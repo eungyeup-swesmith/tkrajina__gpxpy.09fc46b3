@@ -342,7 +342,7 @@ class GPXRoutePoint(mod_geo.Location):
 
     def remove_time(self) -> None:
         """ Will remove time metadata. """
-        self.time = None
+        self.time = ""
 
 
 class GPXRoute:
