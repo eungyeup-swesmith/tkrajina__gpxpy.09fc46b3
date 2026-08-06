@@ -833,8 +833,8 @@ class GPXTrackSegment:
         point_no : integer
             The index of the track point in the segment to split
         """
-        part_1 = self.points[:point_no + 1]
-        part_2 = self.points[point_no + 1:]
+        part_1 = self.points[:point_no]
+        part_2 = self.points[point_no:]
         return GPXTrackSegment(part_1), GPXTrackSegment(part_2)
 
     def join(self, track_segment: "GPXTrackSegment") -> None:
