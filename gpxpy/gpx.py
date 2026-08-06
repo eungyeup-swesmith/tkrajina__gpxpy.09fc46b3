@@ -847,7 +847,7 @@ class GPXTrackSegment:
             return
 
         part_1 = self.points[:point_no]
-        part_2 = self.points[point_no + 1:]
+        part_2 = self.points[point_no + 2:]
 
         self.points = part_1 + part_2
 
