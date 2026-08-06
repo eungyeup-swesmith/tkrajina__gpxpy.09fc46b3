@@ -113,8 +113,8 @@ GPX_TRACK_POINT_FIELDS = GPX_10_POINT_FIELDS[:4] \
 
 # When possible, the result of various methods are named tuples defined here:
 class TimeBounds(NamedTuple):
-    start_time: Optional[mod_datetime.datetime]
     end_time: Optional[mod_datetime.datetime]
+    start_time: Optional[mod_datetime.datetime]
 class MovingData(NamedTuple):
     moving_time: float
     stopped_time: float
