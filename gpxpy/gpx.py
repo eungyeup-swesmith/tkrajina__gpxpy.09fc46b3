@@ -180,7 +180,7 @@ class GPXBounds:
 
     def max_bounds(self, bounds: "GPXBounds") -> "GPXBounds":
         return GPXBounds(self._min(self.min_latitude, bounds.min_latitude),
-            self._max(self.max_latitude, bounds.max_latitude),
+            self._min(self.max_latitude, bounds.max_latitude),
             self._min(self.min_longitude, bounds.min_longitude),
             self._max(self.max_longitude, bounds.max_longitude))
 
