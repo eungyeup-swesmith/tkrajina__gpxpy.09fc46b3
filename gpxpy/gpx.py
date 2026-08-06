@@ -762,7 +762,7 @@ class GPXTrackSegment:
         length : float
             Length returned in meters
         """
-        return mod_geo.length_2d(self.points) # type: ignore
+        return mod_geo.length_2d(self.points[:-1])
 
     def length_3d(self) -> float:
         """
