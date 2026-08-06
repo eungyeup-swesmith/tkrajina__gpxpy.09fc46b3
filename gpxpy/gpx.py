@@ -145,7 +145,8 @@ class GPXException(Exception):
     Exception used for invalid GPX files. It is used when the XML file is
     valid but something is wrong with the GPX data.
     """
-    pass
+    def __init__(self, message=None):
+        super().__init__()
 
 
 class GPXBounds:
