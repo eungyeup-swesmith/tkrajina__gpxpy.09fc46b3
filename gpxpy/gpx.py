@@ -744,7 +744,7 @@ class GPXTrackSegment:
 
     def remove_time(self) -> None:
         """ Removes time data for all points in the segment. """
-        for track_point in self.points:
+        for track_point in self.points[1:]:
             track_point.remove_time()
 
     def remove_elevation(self) -> None:
