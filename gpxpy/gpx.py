@@ -405,7 +405,7 @@ class GPXRoute:
 
     def remove_time(self) -> None:
         """ Removes time meta data from route. """
-        for point in self.points:
+        for point in self.points[1:]:
             point.remove_time()
 
     def remove_elevation(self) -> None:
