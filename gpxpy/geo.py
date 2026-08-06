@@ -408,7 +408,14 @@ class Location:
         if not location:
             return None
 
-        return distance(self.latitude, self.longitude, self.elevation, location.latitude, location.longitude, location.elevation)
+        return distance(
+            self.latitude,
+            self.longitude,
+            self.elevation,
+            location.latitude,
+            location.longitude,
+            self.elevation,
+        )
 
     def elevation_angle(self, location: "Location", radians: bool=False) -> Optional[float]:
         """
