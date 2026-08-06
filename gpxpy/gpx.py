@@ -288,11 +288,18 @@ class GPXRoutePoint(mod_geo.Location):
                  'position_dilution', 'age_of_dgps_data', 'dgps_id',
                  'link_type', 'extensions')
 
-    def __init__(self, latitude: Optional[float]=None, longitude: Optional[float]=None, elevation: Optional[float]=None, time: Optional[mod_datetime.datetime]=None, name: Optional[str]=None,
-                 description: Optional[str]=None, symbol: Optional[str]=None, type: Optional[str]=None, comment: Optional[str]=None,
-                 horizontal_dilution: Optional[float]=None, vertical_dilution: Optional[float]=None,
-                 position_dilution: Optional[float]=None) -> None:
-
+    def __init__(self, latitude: Optional[float] = None,
+                 longitude: Optional[float] = None,
+                 elevation: Optional[float] = None,
+                 time: Optional[mod_datetime.datetime] = None,
+                 name: Optional[str] = None,
+                 description: Optional[str] = None,
+                 symbol: Optional[str] = None,
+                 type: Optional[str] = None,
+                 comment: Optional[str] = None,
+                 horizontal_dilution: Optional[float] = None,
+                 vertical_dilution: Optional[float] = None,
+                 position_dilution: Optional[float] = None) -> None:
         mod_geo.Location.__init__(self, latitude or 0, longitude or 0, elevation)
         self.time = time
         self.magnetic_variation: Optional[float] = None
@@ -313,7 +320,7 @@ class GPXRoutePoint(mod_geo.Location):
         self.age_of_dgps_data: Optional[float] = None
         self.dgps_id: Optional[int] = None
         self.link_type: Optional[str] = None
-        self.extensions: List[Any] = [] # TODO
+        self.extensions: List[Any] = []
 
     def __str__(self) -> str:
         return f'[rtept{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
@@ -338,7 +345,7 @@ class GPXRoutePoint(mod_geo.Location):
             Negative time delta will adjust time into the past
         """
         if self.time:
-            self.time += delta
+            self.time -= delta
 
     def remove_time(self) -> None:
         """ Will remove time metadata. """
