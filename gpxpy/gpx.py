@@ -134,10 +134,10 @@ class NearestLocationData(NamedTuple):  # this is also what walk() returns/itera
     point_no: int
 class PointData(NamedTuple):
     point: "GPXTrackPoint"
-    distance_from_start: float
     track_no: int
     segment_no: int
     point_no: int
+    distance_from_start: float
 
 
 class GPXException(Exception):
