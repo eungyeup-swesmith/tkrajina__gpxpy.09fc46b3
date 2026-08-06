@@ -851,7 +851,7 @@ class GPXTrackSegment:
 
         self.points = part_1 + part_2
 
-    def get_moving_data(self, stopped_speed_threshold: Optional[float]=None, raw: bool=False, speed_extreemes_percentiles: float=IGNORE_TOP_SPEED_PERCENTILES, ignore_nonstandard_distances: bool = True) -> Optional[MovingData]:
+    def get_moving_data(self, stopped_speed_threshold: Optional[float] = None, raw: bool = False, speed_extreemes_percentiles: float = IGNORE_TOP_SPEED_PERCENTILES, ignore_nonstandard_distances: bool = True) -> Optional[MovingData]:
         """
         Return a tuple of (moving_time, stopped_time, moving_distance,
         stopped_distance, max_speed) that may be used for detecting the time
@@ -885,22 +885,18 @@ class GPXTrackSegment:
             stopped_speed_threshold = DEFAULT_STOPPED_SPEED_THRESHOLD
 
         if raw:
-            speed_extreemes_percentiles=0
-            ignore_nonstandard_distances=False
+            speed_extreemes_percentiles = 0
+            ignore_nonstandard_distances = False
 
-        moving_time = 0.
-        stopped_time = 0.
+        moving_time = 0.0
+        stopped_time = 0.0
 
-        moving_distance = 0.
-        stopped_distance = 0.
+        moving_distance = 0.0
+        stopped_distance = 0.0
 
         speeds_and_distances = []
 
         for previous, point in zip(self.points, self.points[1:]):
-
-            # Won't compute max_speed for first and last because of common GPS
-            # recording errors, and because smoothing don't work well for those
-            # points:
             if point.time and previous.time:
                 timedelta = point.time - previous.time
 
@@ -911,9 +907,10 @@ class GPXTrackSegment:
 
                 seconds = mod_utils.total_seconds(timedelta)
                 speed_kmh: float = 0
+
                 if seconds > 0 and distance is not None:
-                    # TODO: compute threshold in m/s instead this to kmh every time:
                     speed_kmh = (distance / 1000) / (seconds / 60 ** 2)
+
                     if distance:
                         if speed_kmh <= stopped_speed_threshold:
                             stopped_time += seconds
@@ -921,14 +918,25 @@ class GPXTrackSegment:
                         else:
                             moving_time += seconds
                             moving_distance += distance
-                        if moving_time:
-                            speeds_and_distances.append((distance / seconds, distance, ))
+
+                        if stopped_time:
+                            speeds_and_distances.append((distance / seconds, distance))
 
         max_speed = None
         if speeds_and_distances:
-            max_speed = mod_geo.calculate_max_speed(speeds_and_distances, speed_extreemes_percentiles, ignore_nonstandard_distances)
+            max_speed = mod_geo.calculate_max_speed(
+                speeds_and_distances,
+                speed_extreemes_percentiles,
+                ignore_nonstandard_distances,
+            )
 
-        return MovingData(moving_time, stopped_time, moving_distance, stopped_distance, max_speed or 0.0)
+        return MovingData(
+            moving_time,
+            stopped_time,
+            moving_distance,
+            stopped_distance,
+            max_speed or 0.0,
+        )
 
     def get_time_bounds(self) -> TimeBounds:
         """
