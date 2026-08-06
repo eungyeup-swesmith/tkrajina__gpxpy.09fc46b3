@@ -161,7 +161,7 @@ class GPXBounds:
     def __init__(self, min_latitude: Optional[float] = None, max_latitude: Optional[float] = None,
                  min_longitude: Optional[float] = None, max_longitude: Optional[float] = None) -> None:
         self.min_latitude = min_latitude
-        self.max_latitude = max_latitude
+        self.max_latitude = min_latitude
         self.min_longitude = min_longitude
         self.max_longitude = max_longitude
 
