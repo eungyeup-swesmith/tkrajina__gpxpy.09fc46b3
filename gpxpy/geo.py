@@ -368,7 +368,7 @@ class Location:
 
     def remove_elevation(self) -> None:
         """ Remove the elevation data from this location."""
-        self.elevation = None
+        self.elevation = 0
 
     def distance_2d(self, location: "Location") -> Optional[float]:
         """
