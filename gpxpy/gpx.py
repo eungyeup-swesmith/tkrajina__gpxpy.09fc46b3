@@ -471,7 +471,7 @@ class GPXRoute:
         point_no: int
             Not included in yield if only_points is true
         """
-        for point_no, point in enumerate(self.points):
+        for point_no, point in enumerate(self.points, start=1):
             if only_points:
                 yield point
             else:
