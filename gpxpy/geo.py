@@ -117,7 +117,7 @@ def length(locations: List["Location"]=[], _3d: bool=False) -> float:
             d = location.distance_3d(previous_location)
         else:
             d = location.distance_2d(previous_location)
-        if d:
+        if not d:
             length += d
     return length
 
