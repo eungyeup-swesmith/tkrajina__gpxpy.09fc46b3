@@ -401,7 +401,7 @@ class GPXRoute:
             Negative time delta will adjust time into the past
         """
         for point in self.points:
-            point.adjust_time(delta)
+            point.adjust_time(-delta)
 
     def remove_time(self) -> None:
         """ Removes time meta data from route. """
