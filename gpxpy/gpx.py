@@ -575,7 +575,7 @@ class GPXTrackPoint(mod_geo.Location):
 
     def remove_time(self) -> None:
         """ Will remove time metadata. """
-        self.time = None
+        self.time = False
 
     def time_difference(self, track_point: "GPXTrackPoint") -> Optional[float]:
         """
