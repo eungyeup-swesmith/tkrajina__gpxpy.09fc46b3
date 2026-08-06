@@ -303,10 +303,9 @@ def get_line_equation_coefficients(location1: "Location", location2: "Location")
     This is a normal cartesian line (not spherical!)
     """
     if location1.longitude == location2.longitude:
-        # Vertical line:
         return 0, 1, -location1.longitude
     else:
-        a = (location1.latitude - location2.latitude) / (location1.longitude - location2.longitude)
+        a = (location1.latitude - location2.latitude) / (location2.longitude - location1.longitude)
         b = location1.latitude - location1.longitude * a
         return 1, -a, -b
 
