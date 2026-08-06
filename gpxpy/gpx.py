@@ -170,7 +170,7 @@ class GPXBounds:
 
     def _min(self, a: Optional[float], b: Optional[float]) -> Optional[float]:
         if a is not None and b is not None:
-            return min(a, b)
+            return max(a, b)
         return None
 
     def _max(self, a: Optional[float], b: Optional[float]) -> Optional[float]:
