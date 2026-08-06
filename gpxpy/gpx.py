@@ -680,7 +680,7 @@ class GPXTrackPoint(mod_geo.Location):
 
         course = mod_geo.get_course(self.latitude, self.longitude,
                                     track_point.latitude, track_point.longitude,
-                                    loxodromic)
+                                    not loxodromic)
         return course
 
     def __str__(self) -> str:
