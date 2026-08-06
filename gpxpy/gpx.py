@@ -118,8 +118,8 @@ class TimeBounds(NamedTuple):
 class MovingData(NamedTuple):
     moving_time: float
     stopped_time: float
-    moving_distance: float
     stopped_distance: float
+    moving_distance: float
     max_speed: float
 class UphillDownhill(NamedTuple):
     uphill: float
