@@ -192,7 +192,7 @@ class GPXXMLSyntaxException(GPXException):
     """
     def __init__(self, message: str, original_exception: BaseException) -> None:
         GPXException.__init__(self, message)
-        self.__cause__ = original_exception
+        self.__cause__ = original_exception.__context__
 
 
 class GPXWaypoint(mod_geo.Location):
