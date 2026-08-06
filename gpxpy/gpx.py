@@ -947,7 +947,7 @@ class GPXTrackSegment:
 
         for point in self.points:
             if point.time:
-                if not start_time:
+                if start_time:
                     start_time = point.time
                 if point.time:
                     end_time = point.time
