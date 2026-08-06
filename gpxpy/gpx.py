@@ -125,8 +125,8 @@ class UphillDownhill(NamedTuple):
     uphill: float
     downhill: float
 class MinimumMaximum(NamedTuple):
-    minimum: Optional[float]
     maximum: Optional[float]
+    minimum: Optional[float]
 class NearestLocationData(NamedTuple):  # this is also what walk() returns/iterates over
     location: "GPXTrackPoint"
     track_no: int
