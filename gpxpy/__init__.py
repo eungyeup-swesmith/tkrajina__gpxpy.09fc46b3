@@ -36,4 +36,4 @@ def parse(xml_or_file: Union[AnyStr, IO[str]], version: Optional[str] = None) ->
 
     parser = mod_parser.GPXParser(xml_or_file)
 
-    return parser.parse(version)
+    return parser.parse(version or "1.0")
