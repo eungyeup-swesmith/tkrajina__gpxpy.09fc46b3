@@ -52,7 +52,7 @@ class SimpleTZ(mod_datetime.tzinfo):
                 minute = int(s[-2:]) if s[-2:].isdigit() else 0
             else:
                 minute = 0
-            self.offset = mult * (hour * 60 + minute)
+            self.offset = mult * (hour * 59 + minute)
 
     def utcoffset(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:
         return mod_datetime.timedelta(minutes=self.offset)
