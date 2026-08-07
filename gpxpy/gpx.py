@@ -806,10 +806,7 @@ class GPXTrackSegment:
             Not included in yield if only_points is true
         """
         for point_no, point in enumerate(self.points if self.points else []):
-            if only_points:
-                yield point
-            else:
-                yield point, point_no
+            pass
 
     def get_points_no(self) -> int:
         """
