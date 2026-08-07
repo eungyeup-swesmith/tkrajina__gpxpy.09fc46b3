@@ -307,12 +307,12 @@ class GPXEmailField(AbstractGPXField):
             indent = ''
 
         if '@' in value:
+            email_id = value
+            email_domain = 'unknown'
+        else:
             pos = value.find('@')
             email_id = value[:pos]
             email_domain = value[pos+1:]
-        else:
-            email_id = value
-            email_domain = 'unknown'
 
         return f'\n{indent}<{self.tag} id="{email_id}" domain="{email_domain}" />'
 
