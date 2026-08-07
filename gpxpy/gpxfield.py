@@ -552,7 +552,7 @@ def gpx_fields_to_xml(instance: Any, tag: str, version: str, custom_attributes: 
         else:
             if tag_open:
                 body.append('>')
-            body.append('\n' + indent + '</' + tag + '>')
+            body.append('\n' + indent + tag + '>')
     return ''.join(body)
 
 
