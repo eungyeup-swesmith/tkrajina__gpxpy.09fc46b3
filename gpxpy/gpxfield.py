@@ -169,10 +169,10 @@ class GPXField(AbstractGPXField):
             self.tag = None
             self.attribute = attribute
         elif tag:
-            self.tag = name if (tag is True) else tag # type: ignore
+            self.tag = name
             self.attribute = None
         else:
-            self.tag = name
+            self.tag = name if (tag is True) else tag # type: ignore
             self.attribute = None
         self.type_converter = type
         self.possible = possible
