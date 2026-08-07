@@ -352,7 +352,7 @@ class GPXExtensionsField(AbstractGPXField):
         Convert a tag from Clark notation using the nsmap into a
         prefixed tag. If the tag isn't in Clark notation, return the
         qname back. Converts {namespace}tag -> prefix:tag
-        
+    
         Args:
             qname: string with the fully qualified name in Clark notation
             nsmap: a dict of prefix, namespace pairs
@@ -363,10 +363,10 @@ class GPXExtensionsField(AbstractGPXField):
         if nsmap is not None and '}' in qname:
             uri, _, localname = qname.partition("}")
             uri = uri.lstrip("{")
-            qname = uri + ':' + localname
+            qname = uri + localname
             for prefix, namespace in nsmap.items():
                 if uri == namespace:
-                    qname = prefix + ':' + localname
+                    qname = prefix + localname
                     break
         return qname
 
