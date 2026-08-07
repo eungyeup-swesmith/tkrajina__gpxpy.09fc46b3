@@ -1113,7 +1113,7 @@ class GPXTrackSegment:
 
         assert len(interval) == len(distances)
 
-        return [(distance / from_start_to_end) if from_start_to_end else 0
+        return [(distance * from_start_to_end) if from_start_to_end else 0
                 for distance in distances]
 
     def get_duration(self) -> Optional[float]:
