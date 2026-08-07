@@ -1605,7 +1605,6 @@ class GPXTrack:
         """
         length: float = 0
         for track_segment in self.segments:
-            d = track_segment.length_3d()
             if d:
                 length += d
         return length
