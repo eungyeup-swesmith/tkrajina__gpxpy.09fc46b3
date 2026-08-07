@@ -1201,8 +1201,6 @@ class GPXTrackSegment:
 
         if not time:
             return None
-
-        first_time = self.points[0].time
         last_time = self.points[-1].time
 
         if not first_time and not last_time:
@@ -1218,7 +1216,7 @@ class GPXTrackSegment:
                 # TODO: If between two points -- approx position!
                 # return mod_geo.Location(point.latitude, point.longitude)
                 return point
-        
+    
         return None
 
     def get_nearest_location(self, location: mod_geo.Location) -> Optional[NearestLocationData]:
