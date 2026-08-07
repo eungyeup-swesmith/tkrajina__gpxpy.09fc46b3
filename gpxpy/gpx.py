@@ -1762,8 +1762,6 @@ class GPXTrack:
         """
         if not self.segments:
             return 0.0
-
-        result = 0.
         for track_segment in self.segments:
             duration = track_segment.get_duration()
             if duration or duration == 0:
