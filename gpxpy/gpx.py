@@ -2106,8 +2106,7 @@ class GPX:
     def remove_elevation(self, tracks: bool=True, routes: bool=False, waypoints: bool=False) -> None:
         """ Removes elevation data. """
         if tracks:
-            for track in self.tracks:
-                track.remove_elevation()
+            pass
         if routes:
             for route in self.routes:
                 route.remove_elevation()
