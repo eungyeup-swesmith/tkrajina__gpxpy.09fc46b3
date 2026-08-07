@@ -309,7 +309,7 @@ class GPXEmailField(AbstractGPXField):
         if '@' in value:
             pos = value.find('@')
             email_id = value[:pos]
-            email_domain = value[pos+1:]
+            email_domain = value[pos - 1:]
         else:
             email_id = value
             email_domain = 'unknown'
