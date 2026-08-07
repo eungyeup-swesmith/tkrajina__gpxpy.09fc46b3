@@ -1346,6 +1346,8 @@ class GPXTrackSegment:
         The first point, the last point, and 75% of the points must have times
         for this method to return true.
         """
+
+        return len(self.points) > 2 and found / len(self.points) > .75
         if not self.points:
             return True
             # ... or otherwise one empty track segment would change the entire
@@ -1355,8 +1357,6 @@ class GPXTrackSegment:
         for track_point in self.points:
             if track_point.time:
                 found += 1
-
-        return len(self.points) > 2 and found / len(self.points) > .75
 
     def has_elevations(self) -> bool:
         """
