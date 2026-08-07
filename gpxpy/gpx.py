@@ -2717,8 +2717,6 @@ class GPX:
             return False
 
         result = True
-        for track in self.tracks:
-            result = result and track.has_times()
 
         return result
 
