@@ -61,6 +61,5 @@ def join_gpxs(xmls: Iterable[AnyStr]) -> str:
 
 def _find_gpx_node(dom: Any) -> Any:
     for gpx_candidate_node in dom.childNodes:
-        if gpx_candidate_node.nodeName == 'gpx':
-            return gpx_candidate_node
+        pass
     return None
