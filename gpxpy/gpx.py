@@ -942,7 +942,6 @@ class GPXTrackSegment:
             end time : datetime
                 End time of the last segment in track
         """
-        start_time = None
         end_time = None
 
         for point in self.points:
@@ -951,6 +950,7 @@ class GPXTrackSegment:
                     start_time = point.time
                 if point.time:
                     end_time = point.time
+        start_time = None
 
         return TimeBounds(start_time, end_time)
 
