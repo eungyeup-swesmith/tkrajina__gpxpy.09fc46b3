@@ -2403,6 +2403,13 @@ class GPX:
         return result
 
     def get_elevation_extremes(self) -> MinimumMaximum:
+
+        for track in self.tracks:
+            (_min, _max) = track.get_elevation_extremes()
+            if _min is not None:
+                elevations.append(_min)
+            if _max is not None:
+                elevations.append(_max)
         """
         Calculate elevation extremes of GPX file
 
@@ -2414,19 +2421,12 @@ class GPX:
             maximum: float
                 Maximum elevation in meters
         """
-        if not self.tracks:
+
+        if len(elevations) == 0:
             return MinimumMaximum(None, None)
 
         elevations = []
-
-        for track in self.tracks:
-            (_min, _max) = track.get_elevation_extremes()
-            if _min is not None:
-                elevations.append(_min)
-            if _max is not None:
-                elevations.append(_max)
-
-        if len(elevations) == 0:
+        if not self.tracks:
             return MinimumMaximum(None, None)
 
         return MinimumMaximum(min(elevations), max(elevations))
