@@ -231,20 +231,6 @@ class GPXComplexField(AbstractGPXField):
         self.classs = classs
         self.empty_body = empty_body
 
-    def from_xml(self, node: Any, version: str) -> Any:
-        if self.is_list:
-            result = []
-            for child in node:
-                if child.tag == self.tag:
-                    result.append(gpx_fields_from_xml(self.classs, child,
-                                                      version))
-            return result
-        else:
-            field_node = node.find(self.tag)
-            if field_node is None:
-                return None
-            return gpx_fields_from_xml(self.classs, field_node, version)
-
     def to_xml(self, value: Any, version: str, nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='') -> str:
         if not prettyprint:
             indent = ''
