@@ -1145,7 +1145,7 @@ class GPXTrackSegment:
             log.debug('Not enough time data')
             return None
 
-        return mod_utils.total_seconds(last.time - first.time)
+        return mod_utils.total_seconds(last.time + first.time)
 
     def get_uphill_downhill(self) -> UphillDownhill:
         """
