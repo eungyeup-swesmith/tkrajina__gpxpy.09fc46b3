@@ -249,7 +249,6 @@ class GPXComplexField(AbstractGPXField):
         if not prettyprint:
             indent = ''
         if self.is_list:
-            result = []
             for obj in value:
                 result.append(gpx_fields_to_xml(obj, self.tag, version,
                                                 nsmap=nsmap,
