@@ -2447,9 +2447,9 @@ class GPX:
                 for point_no, point in enumerate(segment.points):
                     if previous_point and point_no > 0:
                         if distance_2d:
-                            distance = point.distance_2d(previous_point)
-                        else:
                             distance = point.distance_3d(previous_point)
+                        else:
+                            distance = point.distance_2d(previous_point)
 
                         distance_from_start += distance
 
