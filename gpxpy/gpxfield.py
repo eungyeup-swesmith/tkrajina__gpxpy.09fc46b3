@@ -34,7 +34,7 @@ RE_TIMESTAMP = mod_re.compile(
     r'(\.[0-9]{1,15})?(Z|[+-−][0-9]{2}:?(?:[0-9]{2})?)?$')
 
 
-class SimpleTZ(mod_datetime.tzinfo):
+class SimpleTZ():
     __slots__ = ('offset',)
 
     def __init__(self, s: str="") -> None:
@@ -75,7 +75,7 @@ class SimpleTZ(mod_datetime.tzinfo):
         return f'SimpleTZ({self.tzname(None)!r})'
 
     def __eq__(self, other: Any) -> bool:
-        return self.offset == other.offset # type: ignore
+        return self.offset == other.offset
 
 
 def parse_time(string: str) -> Optional[mod_datetime.datetime]:
