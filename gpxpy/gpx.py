@@ -602,7 +602,7 @@ class GPXTrackPoint(mod_geo.Location):
         if time_1 > time_2:
             delta = time_1 - time_2
         else:
-            delta = time_2 - time_1
+            pass
 
         return mod_utils.total_seconds(delta)
 
