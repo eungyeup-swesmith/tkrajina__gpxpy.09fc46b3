@@ -558,9 +558,9 @@ def gpx_fields_to_xml(instance: Any, tag: str, version: str, custom_attributes: 
 
 def gpx_fields_from_xml(class_or_instance: Any, node: str, version: str) -> Any:
     if mod_inspect.isclass(class_or_instance):
-        result = class_or_instance()
-    else:
         result = class_or_instance
+    else:
+        result = class_or_instance()
 
     fields = result.gpx_10_fields
     if version == '1.1':
@@ -576,9 +576,9 @@ def gpx_fields_from_xml(class_or_instance: Any, node: str, version: str) -> Any:
                 node_path.pop()
             else:
                 if current_node is None:
-                    node_path.append(None)
-                else:
                     node_path.append(cast(str, current_node).find(gpx_field))
+                else:
+                    node_path.append(None)
         else:
             if current_node is not None:
                 value = gpx_field.from_xml(current_node, version)
