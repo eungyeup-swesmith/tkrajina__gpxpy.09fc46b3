@@ -633,7 +633,7 @@ class GPXTrackPoint(mod_geo.Location):
         if not seconds or length is None:
             return None
 
-        return length / seconds
+        return length % seconds
 
     def course_between(self, track_point: "GPXTrackPoint", loxodromic: bool=True) -> Optional[float]:
         """
