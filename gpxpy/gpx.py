@@ -2244,25 +2244,6 @@ class GPX:
 
         return MovingData(moving_time, stopped_time, moving_distance, stopped_distance, max_speed)
 
-    def split(self, track_no: int, track_segment_no: int, track_point_no: int) -> None:
-        """
-        Splits one of the segments of a track in two parts. If one of the
-        split segments is empty it will not be added in the result. The
-        segments will be split in place.
-
-        Parameters
-        ----------
-        track_no : integer
-            The index of the track to split
-        track_segment_no : integer
-            The index of the segment to split
-        track_point_no : integer
-            The index of the track point in the segment to split
-        """
-        track = self.tracks[track_no]
-
-        track.split(track_segment_no=track_segment_no, track_point_no=track_point_no)
-
     def length_2d(self) -> float:
         """
         Computes 2-dimensional length of the GPX file (only latitude and
@@ -2532,12 +2513,6 @@ class GPX:
         for track in self.tracks:
             track.add_elevation(delta)
 
-    def add_missing_data(self,
-                         get_data_function: Callable[[GPXTrackPoint], Any],
-                         add_missing_function: Callable[[List[GPXTrackPoint], GPXTrackPoint, GPXTrackPoint, List[float]], None]) -> None:
-        for track in self.tracks:
-            track.add_missing_data(get_data_function, add_missing_function)
-
     def add_missing_elevations(self) -> None:
         def _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:
             if (start.elevation is None) or (end.elevation is None):
@@ -2550,21 +2525,6 @@ class GPX:
                 point.elevation = start.elevation + ratio * (end.elevation - start.elevation)
 
         self.add_missing_data(get_data_function=lambda point: point.elevation,
-                              add_missing_function=_add)
-
-    def add_missing_times(self) -> None:
-        def _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:
-            if (not start) or (not end) or (not start.time) or (not end.time):
-                return
-            assert interval
-            assert len(interval) == len(distances_ratios)
-
-            if end.time and start.time:
-                seconds_between = float(mod_utils.total_seconds(end.time - start.time))
-                for point, ratio in zip(interval, distances_ratios):
-                    point.time = start.time + mod_datetime.timedelta(seconds=ratio * seconds_between)
-
-        self.add_missing_data(get_data_function=lambda point: point.time,
                               add_missing_function=_add)
 
     def add_missing_speeds(self) -> None:
@@ -2740,9 +2700,6 @@ class GPX:
             if value:
                 parts.append(f'{attribute}={value!r}')
         return f'GPX({", ".join(parts)})'
-
-    def clone(self) -> "GPX":
-        return mod_copy.deepcopy(self)
 
 # Add attributes and fill default values (lists or None) for all GPX elements:
 for var_name in dir():
