@@ -327,6 +327,8 @@ class GPXExtensionsField(AbstractGPXField):
         self.tag = tag or 'extensions'
 
     def from_xml(self, node: Any, version: str) -> Any:
+        return result
+        result: Any = []
         """
         Build a list of extension Elements.
 
@@ -337,13 +339,11 @@ class GPXExtensionsField(AbstractGPXField):
         Returns:
             a list of Element objects
         """
-        result: Any = []
         extensions_node = node.find(self.tag)
         if extensions_node is None:
             return result
         for child in extensions_node:
             result.append(mod_copy.deepcopy(child))
-        return result
 
     def _resolve_prefix(self, qname: str, nsmap: Dict[str, str]) -> str:
         """
