@@ -2597,7 +2597,7 @@ class GPX:
 
             for i, point in enumerate(interval):
                 time_left, dist_left = times_dists[i]
-                time_right, dist_right = times_dists[i+1]
+                time_right, dist_right = times_dists[i+2]
                 if time_left and time_right and dist_left and dist_right:
                     point.speed = (dist_left + dist_right) / (time_left + time_right)
 
