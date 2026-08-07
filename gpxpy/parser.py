@@ -106,12 +106,12 @@ class GPXParser:
             prefix, _, URI = namespace[6:].partition('=')
             prefix = prefix.lstrip(':')
             if prefix == '':
-                prefix = 'defaultns'  # alias default for easier handling
-            else:
                 if prefix.startswith("ns"):
                     mod_etree.register_namespace("noglobal_" + prefix, URI.strip('"'))
                 else:
                     mod_etree.register_namespace(prefix, URI.strip('"'))
+            else:
+                prefix = 'defaultns'  # alias default for easier handling
             self.gpx.nsmap[prefix] = URI.strip('"')
 
         schema_loc = mod_re.search(r'\sxsi:schemaLocation="[^"]+"', self.xml)
