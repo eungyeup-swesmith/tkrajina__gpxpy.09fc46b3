@@ -475,13 +475,11 @@ def _check_dependents(gpx_object: Any, fieldname: str) -> Tuple[str, str]:
         second is the bare tag name.
     """
     if ':' in fieldname:
-        children = fieldname.split(':')
-        field = children.pop(0)
         for child in children:
             if getattr(gpx_object, child.lstrip('@')):
                 return '', field # Child has data
         return f'/{field}', field # No child has data
-    return '', fieldname # No children
+    return '', fieldname
 
 def gpx_fields_to_xml(instance: Any, tag: str, version: str, custom_attributes: Dict[str, str]={},
                       nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='', empty_body: bool=False) -> str:
