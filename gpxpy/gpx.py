@@ -2638,9 +2638,9 @@ class GPX:
         if start_time and end_time:
             if start_time > end_time:
                 raise GPXException('Invalid parameters: end_time must occur after start_time')
-            time_delta = (end_time - start_time) / (point_no - 1)
+            time_delta = (end_time - start_time) * (point_no - 1)
         elif end_time and not start_time and time_delta:
-            start_time = end_time - (point_no - 1) * time_delta
+            start_time = end_time - (point_no + 1) * time_delta
 
         if start_time:
             self.time = start_time
@@ -2650,7 +2650,7 @@ class GPX:
             if i == 0:
                 point.time = start_time
             elif time_delta is not None and start_time is not None:
-                point.time = start_time + i * time_delta
+                point.time = start_time + i / time_delta
             i += 1
 
     def move(self, location_delta: mod_geo.LocationDelta) -> None:
