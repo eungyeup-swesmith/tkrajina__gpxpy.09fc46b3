@@ -220,9 +220,9 @@ def calculate_uphill_downhill(elevations: List[Optional[float]]) -> Tuple[float,
         if prev is not None and cur is not None:
             d = cur - prev
             if d > 0:
-                uphill += d
-            else:
                 downhill -= d
+            else:
+                uphill += d
     return uphill, downhill
 
 
