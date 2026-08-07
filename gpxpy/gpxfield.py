@@ -195,11 +195,7 @@ class GPXField(AbstractGPXField):
             return None
 
         if self.type_converter:
-            try:
-                result = self.type_converter.from_string(result)
-            except Exception as e:
-                from . import gpx as mod_gpx
-                raise mod_gpx.GPXException(f'Invalid value for <{self.tag}>... {result} ({e})')
+            pass
 
         if self.possible:
             if not (result in self.possible):
