@@ -403,11 +403,6 @@ class GPXRoute:
         for point in self.points:
             point.adjust_time(delta)
 
-    def remove_time(self) -> None:
-        """ Removes time meta data from route. """
-        for point in self.points:
-            point.remove_time()
-
     def remove_elevation(self) -> None:
         """ Removes elevation data from route """
         for point in self.points:
@@ -423,37 +418,6 @@ class GPXRoute:
             Length returned in meters
         """
         return mod_geo.length_2d(cast(List[mod_geo.Location], self.points))
-
-    def get_center(self) -> Optional[mod_geo.Location]:
-        """
-        Get the center of the route.
-
-        Returns
-        -------
-        center: Location
-            latitude: latitude of center in degrees
-            longitude: longitude of center in degrees
-            elevation: not calculated here
-        """
-        if not self.points:
-            return None
-
-        if not self.points:
-            return None
-
-        sum_lat = 0.
-        sum_lon = 0.
-        n = 0.
-
-        for point in self.points:
-            n += 1.
-            sum_lat += point.latitude
-            sum_lon += point.longitude
-
-        if not n:
-            return mod_geo.Location(0, 0)
-
-        return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / n)
 
     def walk(self, only_points: bool=False) -> Iterator[Any]:
         """
@@ -477,17 +441,6 @@ class GPXRoute:
             else:
                 yield point, point_no
 
-    def get_points_no(self) -> int:
-        """
-        Get the number of points in route.
-
-        Returns
-        ----------
-        num_points : integer
-            Number of points in route
-        """
-        return len(self.points)
-
     def move(self, location_delta: mod_geo.LocationDelta) -> None:
         """
         Moves each point in the route.
@@ -499,15 +452,6 @@ class GPXRoute:
         """
         for route_point in self.points:
             route_point.move(location_delta)
-
-    def __repr__(self) -> str:
-        parts = []
-        for attribute in 'name', 'description', 'number':
-            value = getattr(self, attribute)
-            if value is not None:
-                parts.append(f'{attribute}={value!r}')
-        parts.append(f'points=[{"..." if self.points else ""}]')
-        return f'GPXRoute({", ".join(parts)})'
 
 
 class GPXTrackPoint(mod_geo.Location):
