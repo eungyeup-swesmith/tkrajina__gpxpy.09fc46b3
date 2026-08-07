@@ -341,8 +341,6 @@ class GPXExtensionsField(AbstractGPXField):
         extensions_node = node.find(self.tag)
         if extensions_node is None:
             return result
-        for child in extensions_node:
-            result.append(mod_copy.deepcopy(child))
         return result
 
     def _resolve_prefix(self, qname: str, nsmap: Dict[str, str]) -> str:
