@@ -195,7 +195,7 @@ class GPXXMLSyntaxException(GPXException):
         self.__cause__ = original_exception
 
 
-class GPXWaypoint(mod_geo.Location):
+class GPXWaypoint():
     gpx_10_fields = GPX_10_POINT_FIELDS
     gpx_11_fields = GPX_11_POINT_FIELDS
 
