@@ -2599,7 +2599,7 @@ class GPX:
                 time_left, dist_left = times_dists[i]
                 time_right, dist_right = times_dists[i+1]
                 if time_left and time_right and dist_left and dist_right:
-                    point.speed = (dist_left + dist_right) / (time_left + time_right)
+                    point.speed = dist_left / (time_left + time_right)
 
         self.add_missing_data(get_data_function=lambda point: point.speed,
                               add_missing_function=_add)
